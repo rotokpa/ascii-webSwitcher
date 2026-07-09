@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>web</title>
+    </head>
+    
+<body>
+    {{if not .Result}}
+     <form action="/ascii-art" method="post">
+        <label for="text">enter-text</label><br>
+        <textarea name="text" id="text"></textarea><br><br>
+        <label>
+            <input type="radio" name="banner" value="standard.txt">standard
+            <input type="radio" name="banner" value="shadow.txt">shadow
+            <input type="radio" name="banner" value="thinkertoy.txt">thinkertoy
+            
+        </label>
+        <input type="submit" value="submit">
+     </form>
+    {{end}}
+
+    {{if .Result}}
+    <pre>{{.Result}}</pre>
+        <a href="/ascii-art-switch?text={{urlquery .Text}}&banner=shadow.txt">Shadow</a><br>
+
+        <a href="/ascii-art-switch?text={{urlquery .Text}}&banner=standard.txt">Standard</a><br>
+
+        <a href="/ascii-art-switch?text={{urlquery .Text}}&banner=thinkertoy.txt">Thinkertoy</a><br>
+    {{end}}
+     
+     
+</body>
+</html>
